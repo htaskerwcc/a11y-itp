@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCC/UA WCAG 2.2 Compliance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px;
+            background: white;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            border-bottom: 4px solid #2a5298;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #2a5298;
+            margin-bottom: 30px;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #2a5298;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #666;
+            font-weight: 300;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        li {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li:before {
+            content: "▸";
+            color: #2a5298;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-box {
+            background: #f0f4f8;
+            border-left: 5px solid #2a5298;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .stat {
+            font-size: 3em;
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #2a5298;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2em;
+            color: #666;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #2a5298;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .small-text {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div style="text-align: center; margin: auto;">
+                <h1>WCAG 2.2 Compliance Initiative</h1>
+                <p class="subtitle" style="margin-top: 20px;">Washtenaw Community College / United Association</p>
+                <p class="subtitle" style="margin-top: 40px; font-size: 1.1em;">December 16, 2025</p>
+                <div style="margin-top: 60px; color: #666;">
+                    <p>Attendees: Ray Boyd, Mike Galfano, Marilyn Donham, Carrie King, Arista Williams, Henny Tasker</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Federal Requirement -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Federal Requirement: DOJ Title II Ruling</h2>
+            </div>
+            <div class="content">
+                <div class="warning-box">
+                    <h3 style="margin-top: 0;">Critical Deadline: April 24, 2026</h3>
+                    <p style="font-size: 1.2em;">All higher education digital media must meet ADA compliance standards</p>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <h3>Key Details</h3>
+                    <ul>
+                        <li><strong>Ruling Date:</strong> June 24, 2024</li>
+                        <li><strong>Standard:</strong> WCAG 2.1 Level AA compliance required</li>
+                        <li><strong>Scope:</strong> All digital content, documents, web material, and LMS content</li>
+                        <li><strong>Enforcement:</strong> Legal action may be pursued by affected individuals for non-compliance</li>
+                        <li><strong>Affected Institutions:</strong> Public schools, public universities, and community colleges</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: What is Digital Accessibility -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>What is Digital Accessibility?</h2>
+            </div>
+            <div class="content">
+                <div class="highlight-box">
+                    <p style="font-size: 1.3em; line-height: 1.6;">Digital Accessibility ensures that all web content is usable by everyone, including people with disabilities.</p>
+                </div>
+
+                <h3 style="margin-top: 40px;">Course Content Includes:</h3>
+                <div class="two-column">
+                    <ul>
+                        <li>Course websites</li>
+                        <li>PDF documents</li>
+                        <li>Spreadsheets</li>
+                        <li>Slide decks</li>
+                    </ul>
+                    <ul>
+                        <li>Syllabi</li>
+                        <li>Readings</li>
+                        <li>Videos</li>
+                        <li>Mixed media</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box" style="margin-top: 40px;">
+                    <p style="font-size: 1.2em;"><strong>Important:</strong> Digital accessibility requires consistent monitoring to ensure continued compliance.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: WCC's Approach -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Washtenaw Community College's Approach</h2>
+            </div>
+            <div class="content">
+                <h3>Strategy: Capacity Building</h3>
+                <ul>
+                    <li>Training faculty to remediate their own documents</li>
+                    <li>Working across nearly 300 online/distance learning courses</li>
+                    <li>Faculty supported with training, templates, tools, and direct support</li>
+                    <li>Over 20 individuals dedicated to support this federal requirement</li>
+                </ul>
+
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="highlight-box">
+                        <h3 style="margin-top: 0;">Support Teams</h3>
+                        <ul style="font-size: 1em;">
+                            <li>CiTL (Center for Innovation in Teaching and Learning)</li>
+                            <li>QA Team</li>
+                            <li>Educational Media</li>
+                            <li>Accessibility Teams</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3 style="margin-top: 0;">Outside Vendors</h3>
+                        <p style="font-size: 1.1em;">No outside company hiring discussed at this point. Focus remains on faculty ownership with structured internal support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Implementation Plan -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Implementation Plan</h2>
+            </div>
+            <div class="content">
+                <div class="grid-3">
+                    <div class="card">
+                        <h3 style="color: #2a5298; margin-bottom: 15px;">Phase 1</h3>
+                        <p><strong>January In-Service</strong></p>
+                        <p style="margin-top: 15px;">Launch pilot group of instructors through remediation process</p>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="color: #2a5298; margin-bottom: 15px;">Phase 2</h3>
+                        <p><strong>Ongoing QA</strong></p>
+                        <p style="margin-top: 15px;">Continue quality assurance checks while developing training materials</p>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="color: #2a5298; margin-bottom: 15px;">Phase 3</h3>
+                        <p><strong>Follow-up</strong></p>
+                        <p style="margin-top: 15px;">Deans and Department Chairs ensure faculty implementation</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 40px;">
+                    <h3 style="margin-top: 0;">Reporting & Communication</h3>
+                    <p style="font-size: 1.2em;">CiTL will generate progress reports and communicate findings to leadership on an ongoing basis.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: ITP Scope & Findings -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>ITP Course Remediation: Scope & Findings</h2>
+            </div>
+            <div class="content">
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="stat">109</div>
+                        <div class="stat-label">UAT (ITP) Courses Reviewed</div>
+                        <p class="small-text">August 2025 delivery</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat">12,711</div>
+                        <div class="stat-label">Documents Analyzed</div>
+                        <p class="small-text">Using automated analysis & Canvas API</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="stat">~7,300</div>
+                        <div class="stat-label">Student-Facing Documents</div>
+                        <p class="small-text">Require remediation</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Document Categories</h3>
+                <ul>
+                    <li><strong>~7,300 student-facing documents</strong> – Many are complex technical documents (blueprints, schematics) requiring instructor involvement</li>
+                    <li><strong>~300 documents excluded</strong> – Internal, archived, or instructor-only materials</li>
+                    <li><strong>~5,100 documents require verification</strong> – Potential duplicates, unpublished modules, or unlinked files</li>
+                </ul>
+
+                <p class="small-text" style="margin-top: 30px;"><em>Analysis completed by Henny Tasker</em></p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Tools in Use -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Canvas-Integrated Accessibility Tools</h2>
+            </div>
+            <div class="content">
+                <div class="two-column">
+                    <div class="highlight-box">
+                        <h3 style="margin-top: 0;">UDOIT</h3>
+                        <p style="font-size: 1.1em; line-height: 1.6;">Scans Canvas pages and uploaded HTML for accessibility issues. Provides remediation guidance.</p>
+                        <p class="small-text" style="margin-top: 15px;"><em>Requires manual intervention</em></p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3 style="margin-top: 0;">TidyUP</h3>
+                        <p style="font-size: 1.1em; line-height: 1.6;">Identifies unpublished pages and unlinked files. Tracks file use as course is updated or edited.</p>
+                        <p class="small-text" style="margin-top: 15px;"><em>Reduces repeated or unnecessary file remediation</em></p>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 40px;">
+                    <p style="font-size: 1.2em;"><strong>Note:</strong> These tools identify issues but still require manual intervention and human review for proper remediation.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Cost Analysis -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Remediation Cost Analysis</h2>
+            </div>
+            <div class="content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Time per Page</th>
+                            <th>Cost per Page</th>
+                            <th>Considerations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Manual (In-House)</strong></td>
+                            <td>5-60 minutes</td>
+                            <td>Staff time only</td>
+                            <td>100% staff effort; high risk of missing deadline</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manual (Expert-Led)</strong></td>
+                            <td>1-20 minutes</td>
+                            <td>$3-$11</td>
+                            <td>+ PM, QA, conversion, relinking time</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI-Assisted</strong></td>
+                            <td>3-5 min/file</td>
+                            <td>$0.03-$0.05</td>
+                            <td>+ PM, QA, training, hosting, relinking</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="warning-box" style="margin-top: 40px;">
+                    <h3 style="margin-top: 0;">Key Implications</h3>
+                    <ul>
+                        <li>Fully manual remediation at scale is cost-prohibitive (outside vendors) and unlikely to meet timelines (in-house staff)</li>
+                        <li>Human review and instructor involvement remain necessary regardless of method</li>
+                        <li>Document remediation is significant but not the exclusive component of overall compliance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Remediation Approaches -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Potential ITP Remediation Approaches</h2>
+            </div>
+            <div class="content">
+                <div class="highlight-box" style="background: #e8f5e9; border-color: #4caf50;">
+                    <h3 style="margin-top: 0; color: #2e7d32;">Recommended: Hybrid AI-Assisted In-House</h3>
+                    <p style="font-size: 1.2em;">Combines AI-assisted tools with in-house validation. Requires instructor involvement for complex materials.</p>
+                </div>
+
+                <h3 style="margin-top: 40px;">Alternative Approaches</h3>
+                
+                <div class="two-column">
+                    <div>
+                        <div class="card" style="background: #ffebee; margin-bottom: 20px;">
+                            <h3 style="color: #c62828;">Accept Risk</h3>
+                            <p>No remediation</p>
+                            <p class="small-text">Greatest litigation risk and potential damage to WCC relationship</p>
+                        </div>
+
+                        <div class="card">
+                            <h3 style="color: #f57c00;">Fully In-House Manual</h3>
+                            <p>100% staff effort</p>
+                            <p class="small-text">Greatest risk of missing April/August timelines</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card">
+                            <h3 style="color: #1976d2;">Fully Outsourced</h3>
+                            <p>Faster completion</p>
+                            <p class="small-text">Increases costs, dependency, and management overhead</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 30px; font-size: 1.1em;"><strong>Pre-Work Recommendation:</strong> Targeted "file clean-up" sessions with ITP instructors before beginning remediation to reduce file count.</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Vendor Examples -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Document Remediation Vendor Examples</h2>
+            </div>
+            <div class="content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Vendor</th>
+                            <th>Specialization</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Continual Engine (PREP)</strong></td>
+                            <td>AI-driven platform for fast, high-volume PDF/doc remediation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Crawford Technologies</strong></td>
+                            <td>Enterprise platforms for tagging PDFs, Word, PPTs (WCAG & Section 508)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Equidox</strong></td>
+                            <td>Web-based AI tool for automated PDF and HTML tagging</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GrackleDocs</strong></td>
+                            <td>Google Workspace integration for document remediation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adobe Acrobat Pro DC</strong></td>
+                            <td>Manual, precise fixes on complex documents</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SensusAccess</strong></td>
+                            <td>Self-service platform for document conversion (audio, Braille, ePub3)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flatworld / 3Play / Word Wizards</strong></td>
+                            <td>Outsourced professional remediation services</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 11: Action Items -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Action Items & Next Steps</h2>
+            </div>
+            <div class="content">
+                <h3>Immediate Actions Required</h3>
+                <ul>
+                    <li>Investigate solutions for remediating over 12,000 documents</li>
+                    <li>Determine if a method for individuals to report accessibility issues is needed</li>
+                    <li>Assign responsibility for each action item</li>
+                    <li>Establish deadlines for completion</li>
+                </ul>
+
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="highlight-box">
+                        <h3 style="margin-top: 0;">Legal Counsel Status</h3>
+                        <p>No substantive guidance received to date. Work guided by WCAG standards, federal timelines, and peer-institution practices.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3 style="margin-top: 0;">Scope Clarification</h3>
+                        <p>Regulation applies to credit institutions. To current knowledge, does not apply to Local Union courses (Arista).</p>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 40px;">
+                    <h3 style="margin-top: 0;">Critical Need</h3>
+                    <p style="font-size: 1.2em;">Access to 2026 ITP course list would facilitate prioritization and enable focused remediation efforts.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Goals -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>Overarching Goals</h2>
+            </div>
+            <div class="content" style="display: flex; align-items: center; justify-content: center;">
+                <div style="max-width: 900px;">
+                    <div class="highlight-box" style="background: #e3f2fd; border-color: #1976d2; margin-bottom: 40px;">
+                        <h3 style="margin-top: 0; font-size: 1.8em;">Goal 1: Full Accessibility</h3>
+                        <p style="font-size: 1.3em; line-height: 1.6;">Ensure all online courses and associated materials are accessible to the membership.</p>
+                    </div>
+
+                    <div class="highlight-box" style="background: #f3e5f5; border-color: #7b1fa2;">
+                        <h3 style="margin-top: 0; font-size: 1.8em;">Goal 2: Awareness & Support</h3>
+                        <p style="font-size: 1.3em; line-height: 1.6;">Raise awareness among members regarding the availability of resources to support individuals requiring accessible document formats.</p>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 40px;">
+                        <p style="font-size: 1.2em; text-align: center;"><strong>Annual Compliance:</strong> Following document remediation completion, annual audits will be necessary to identify newly added materials that do not meet ADA standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Questions -->
+        <div class="slide">
+            <div style="text-align: center; margin: auto;">
+                <h1>Questions?</h1>
+                <div style="margin-top: 60px;">
+                    <p style="font-size: 1.4em; color: #666; line-height: 1.8;">
+                        For more information, contact:<br>
+                        WCC/UA Ed Tech Team
+                    </p>
+                </div>
+                <div style="margin-top: 80px; font-size: 1.1em; color: #999;">
+                    <p>December 16, 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">13</span>
+    </div>
+
+    <div class="navigation">
+        <button id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="next-btn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
